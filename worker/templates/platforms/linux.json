@@ -24,13 +24,6 @@
           "dns_mode": "hijack"
         }
       }
-    ],
-    "route.rule_set": [
-      {
-        "op": "move-before",
-        "match": { "tag": "geosite-steam" },
-        "value": ["direct-ip"]
-      }
     ]
   }
 }

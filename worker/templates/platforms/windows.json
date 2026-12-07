@@ -81,10 +81,6 @@
         "op": "move-before",
         "match": { "tag": "🧪 实验性" },
         "value": [
-          "🇭🇰 香港手动",
-          "🇯🇵 日本手动",
-          "🇸🇬 狮城手动",
-          "🇺🇲 美国手动",
           "🇺🇲 美国高级",
           "✈️ 高级"
         ]
@@ -116,16 +112,6 @@
       {
         "op": "remove",
         "match": { "protocol": "quic", "action": "reject" }
-      },
-      {
-        "op": "remove",
-        "match": { "rule_set": "geosite-m-team" }
-      }
-    ],
-    "route.rule_set": [
-      {
-        "op": "remove",
-        "match": { "tag": "geosite-m-team" }
       }
     ]
   }
