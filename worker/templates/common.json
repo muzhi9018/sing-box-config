@@ -245,6 +245,15 @@
       ]
     },
     {
+      "tag": "🧠 Gemini",
+      "type": "selector",
+      "outbounds": [
+        "🚀 默认代理",
+        "🐸 手动选择",
+        "🎯 全球直连"
+      ]
+    },
+    {
       "tag": "🍀 Google",
       "type": "selector",
       "outbounds": [
@@ -381,26 +390,6 @@
       "outbounds": []
     },
     {
-      "tag": "🇭🇰 香港手动",
-      "type": "selector",
-      "outbounds": []
-    },
-    {
-      "tag": "🇯🇵 日本手动",
-      "type": "selector",
-      "outbounds": []
-    },
-    {
-      "tag": "🇸🇬 狮城手动",
-      "type": "selector",
-      "outbounds": []
-    },
-    {
-      "tag": "🇺🇲 美国手动",
-      "type": "selector",
-      "outbounds": []
-    },
-    {
       "tag": "🇺🇲 美国高级",
       "type": "selector",
       "outbounds": []
@@ -484,8 +473,28 @@
         "outbound": "GLOBAL"
       },
       {
+        "rule_set": [
+          "geosite-cn",
+          "geoip-cn",
+          "direct-ip",
+          "direct-domain",
+          "geosite-m-team",
+          "geosite-ip-search",
+          "geosite-steam-cn"
+        ],
+        "outbound": "🎯 全球直连"
+      },
+      {
         "rule_set": "geosite-ai",
         "outbound": "🧠 AI"
+      },
+      {
+        "rule_set": "geosite-openai",
+        "outbound": "🧠 OpenAi"
+      },
+      {
+        "rule_set": "geosite-gemini",
+        "outbound": "🧠 Gemini"
       },
       {
         "rule_set": "geosite-youtube",
@@ -498,10 +507,6 @@
       {
         "rule_set": "geosite-github",
         "outbound": "👨‍💻 Github"
-      },
-      {
-        "rule_set": "geosite-openai",
-        "outbound": "🧠 OpenAi"
       },
       {
         "rule_set": "geosite-onedrive",
@@ -548,16 +553,8 @@
         "outbound": "💶 PayPal"
       },
       {
-        "rule_set": "geosite-steam-cn",
-        "outbound": "🎯 全球直连"
-      },
-      {
         "rule_set": "geosite-steam",
         "outbound": "🎮 Steam"
-      },
-      {
-        "rule_set": "direct-ip",
-        "outbound": "🎯 全球直连"
       },
       {
         "rule_set": "geosite-myg",
@@ -568,20 +565,8 @@
         "outbound": "🎥 OkEmby"
       },
       {
-        "rule_set": "geosite-ip-search",
-        "outbound": "🎯 全球直连"
-      },
-      {
-        "rule_set": "geosite-m-team",
-        "outbound": "🎯 全球直连"
-      },
-      {
         "rule_set": "geosite-!cn",
         "outbound": "🚀 默认代理"
-      },
-      {
-        "rule_set": "geosite-cn",
-        "outbound": "🎯 全球直连"
       },
       {
         "action": "resolve"
@@ -601,10 +586,6 @@
       {
         "rule_set": "geoip-netflix",
         "outbound": "🎥 Netflix"
-      },
-      {
-        "rule_set": "geoip-cn",
-        "outbound": "🎯 全球直连"
       }
     ],
     "rule_set": [
@@ -615,178 +596,190 @@
         "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-ai-!cn.srs"
       },
       {
+        "tag": "geosite-gemini",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/sing/geo/geosite/google-gemini.srs"
+      },
+      {
         "tag": "geosite-youtube",
         "type": "remote",
         "format": "binary",
-        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/youtube.srs"
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/sing/geo/geosite/youtube.srs"
       },
       {
         "tag": "geosite-google",
         "type": "remote",
         "format": "binary",
-        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/google.srs"
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/sing/geo/geosite/google.srs"
       },
       {
         "tag": "geosite-github",
         "type": "remote",
         "format": "binary",
-        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/github.srs"
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/sing/geo/geosite/github.srs"
       },
       {
         "tag": "geosite-openai",
         "type": "remote",
         "format": "binary",
-        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/openai.srs"
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/sing/geo/geosite/openai.srs"
       },
       {
         "tag": "geosite-onedrive",
         "type": "remote",
         "format": "binary",
-        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/onedrive.srs"
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/sing/geo/geosite/onedrive.srs"
       },
       {
         "tag": "geosite-microsoft",
         "type": "remote",
         "format": "binary",
-        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/microsoft.srs"
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/sing/geo/geosite/microsoft.srs"
       },
       {
         "tag": "geosite-apple",
         "type": "remote",
         "format": "binary",
-        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/apple.srs"
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/sing/geo/geosite/apple.srs"
       },
       {
         "tag": "geosite-telegram",
         "type": "remote",
         "format": "binary",
-        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/telegram.srs"
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/sing/geo/geosite/telegram.srs"
       },
       {
         "tag": "geosite-line",
         "type": "remote",
         "format": "binary",
-        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/line.srs"
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/sing/geo/geosite/line.srs"
       },
       {
         "tag": "geosite-facebook",
         "type": "remote",
         "format": "binary",
-        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/facebook.srs"
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/sing/geo/geosite/facebook.srs"
       },
       {
         "tag": "geosite-instagram",
         "type": "remote",
         "format": "binary",
-        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/instagram.srs"
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/sing/geo/geosite/instagram.srs"
       },
       {
         "tag": "geosite-tencent",
         "type": "remote",
         "format": "binary",
-        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/tencent.srs"
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/sing/geo/geosite/tencent.srs"
       },
       {
         "tag": "geosite-tiktok",
         "type": "remote",
         "format": "binary",
-        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/tiktok.srs"
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/sing/geo/geosite/tiktok.srs"
       },
       {
         "tag": "geosite-netflix",
         "type": "remote",
         "format": "binary",
-        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/netflix.srs"
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/sing/geo/geosite/netflix.srs"
       },
       {
         "tag": "geosite-paypal",
         "type": "remote",
         "format": "binary",
-        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/paypal.srs"
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/sing/geo/geosite/paypal.srs"
       },
       {
         "tag": "geosite-steam-cn",
         "type": "remote",
         "format": "binary",
-        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/steam@cn.srs"
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/sing/geo/geosite/steam@cn.srs"
       },
       {
         "tag": "geosite-steam",
         "type": "remote",
         "format": "binary",
-        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/steam.srs"
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/sing/geo/geosite/steam.srs"
       },
       {
         "tag": "direct-ip",
         "type": "remote",
         "format": "binary",
-        "url": "https://raw.githubusercontent.com/muzhi9018/sing-box-config/master/geosite/direct-ip.srs"
+        "url": "https://raw.githubusercontent.com/muzhi9018/sing-box-config/refs/heads/master/geosite/direct-ip.srs"
+      },
+      {
+        "tag": "direct-domain",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/muzhi9018/sing-box-config/refs/heads/master/geosite/direct-domain.srs"
       },
       {
         "tag": "geosite-myg",
         "type": "remote",
         "format": "binary",
-        "url": "https://raw.githubusercontent.com/muzhi9018/sing-box-config/master/geosite/myg.srs"
+        "url": "https://raw.githubusercontent.com/muzhi9018/sing-box-config/refs/heads/master/geosite/myg.srs"
       },
       {
         "tag": "geosite-okemby",
         "type": "remote",
         "format": "binary",
-        "url": "https://raw.githubusercontent.com/muzhi9018/sing-box-config/master/geosite/okemby.srs"
+        "url": "https://raw.githubusercontent.com/muzhi9018/sing-box-config/refs/heads/master/geosite/okemby.srs"
       },
       {
         "tag": "geosite-m-team",
         "type": "remote",
         "format": "binary",
-        "url": "https://raw.githubusercontent.com/muzhi9018/sing-box-config/master/geosite/m-team.srs"
+        "url": "https://raw.githubusercontent.com/muzhi9018/sing-box-config/refs/heads/master/geosite/m-team.srs"
       },
       {
         "tag": "geosite-ip-search",
         "type": "remote",
         "format": "binary",
-        "url": "https://raw.githubusercontent.com/muzhi9018/sing-box-config/master/geosite/ip-search.srs"
+        "url": "https://raw.githubusercontent.com/muzhi9018/sing-box-config/refs/heads/master/geosite/ip-search.srs"
       },
       {
         "tag": "geosite-!cn",
         "type": "remote",
         "format": "binary",
-        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/geolocation-!cn.srs"
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/sing/geo/geosite/geolocation-!cn.srs"
       },
       {
         "tag": "geosite-cn",
         "type": "remote",
         "format": "binary",
-        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/cn.srs"
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/sing/geo/geosite/cn.srs"
       },
       {
         "tag": "geoip-google",
         "type": "remote",
         "format": "binary",
-        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geoip/google.srs"
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/sing/geo/geoip/google.srs"
       },
       {
         "tag": "geoip-apple",
         "type": "remote",
         "format": "binary",
-        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo-lite/geoip/apple.srs"
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/sing/geo-lite/geoip/apple.srs"
       },
       {
         "tag": "geoip-telegram",
         "type": "remote",
         "format": "binary",
-        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geoip/telegram.srs"
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/sing/geo/geoip/telegram.srs"
       },
       {
         "tag": "geoip-netflix",
         "type": "remote",
         "format": "binary",
-        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geoip/netflix.srs"
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/sing/geo/geoip/netflix.srs"
       },
       {
         "tag": "geoip-cn",
         "type": "remote",
         "format": "binary",
-        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geoip/cn.srs"
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/sing/geo/geoip/cn.srs"
       }
     ],
     "auto_detect_interface": true,

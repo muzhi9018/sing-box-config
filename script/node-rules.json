@@ -73,13 +73,6 @@
     },
     {
       "target_tags": [
-        "🎵 TikTok"
-      ],
-      "match": "ℹ️^.*(高级|家宽|HiNet).*",
-      "exclude": ""
-    },
-    {
-      "target_tags": [
         "🧪 实验性"
       ],
       "match": "ℹ️^.*(实验).*",
@@ -101,13 +94,6 @@
     },
     {
       "target_tags": [
-        "💬 Line"
-      ],
-      "match": "ℹ️^.*(高级|家宽|HiNet).*",
-      "exclude": ""
-    },
-    {
-      "target_tags": [
         "🧠 AI"
       ],
       "match": "ℹ️^.*(高级|家宽).*",
@@ -116,6 +102,13 @@
     {
       "target_tags": [
         "🧠 OpenAi"
+      ],
+      "match": "ℹ️^.*(高级|家宽).*",
+      "exclude": ""
+    },
+    {
+      "target_tags": [
+        "🧠 Gemini"
       ],
       "match": "ℹ️^.*(高级|家宽).*",
       "exclude": ""
@@ -131,21 +124,35 @@
       "target_tags": [
         "📖 Facebook"
       ],
-      "match": "ℹ️^.*(高级|家宽|HiNet).*",
+      "match": "ℹ️^.*(高级|台湾.*家宽|HiNet).*",
       "exclude": ""
     },
     {
       "target_tags": [
         "🎑 Instagram"
       ],
-      "match": "ℹ️^.*(高级|家宽|HiNet).*",
+      "match": "ℹ️^.*(高级|台湾.*家宽|HiNet).*",
+      "exclude": ""
+    },
+    {
+      "target_tags": [
+        "🎵 TikTok"
+      ],
+      "match": "ℹ️^.*(高级|台湾.*家宽|HiNet).*",
+      "exclude": ""
+    },
+    {
+      "target_tags": [
+        "💬 Line"
+      ],
+      "match": "ℹ️^.*(高级|台湾.*家宽|HiNet).*",
       "exclude": ""
     },
     {
       "target_tags": [
         "💵 运营专线"
       ],
-      "match": "ℹ️^.*(高级|家宽|HiNet).*",
+      "match": "ℹ️^.*(高级|台湾.*家宽|HiNet).*",
       "exclude": ""
     },
     {
@@ -179,7 +186,7 @@
   ],
   "detour_rules": [
     {
-      "match": "南山台湾🇨🇳家宽",
+      "match": "🇨🇳南山台湾家宽",
       "detour": "🏠 家宽代理"
     }
   ]
